@@ -92,7 +92,41 @@ a { color: var(--blue); text-decoration: none; }
 .sgroup { padding: 14px 14px 4px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--side-mut); }
 .nav { display: flex; align-items: center; gap: 10px; margin: 2px 8px; padding: 9px 10px; border-radius: 9px; color: var(--side-ink); cursor: pointer; border: 0; background: none; width: calc(100% - 16px); text-align: left; font-weight: 600; }
 .nav:hover { background: var(--side2); }
-.nav.on { background: var(--side2); box-shadow: inset 3px 0 0 var(--side-acc); color: var(--side-ink); font-weight: 600; }
+.nav.on { background: var(--side2); color: var(--side-ink); font-weight: 600; }
+/* 🧭 v31: yon panel — silliq siljiydigan faol belgi, ★ sevimlilar, raqamli belgilar, pastda xodim kartasi, tor rejim */
+.side { position: sticky; } .side > * { flex-shrink: 0; } .nav { position: relative; transition: background .15s; }   /* panel uzun bo'lsa — guruhlar siqilmaydi, aylantiriladi */
+.nav-ind { position: absolute; left: 8px; top: 0; width: 3px; height: 0; border-radius: 3px; background: var(--side-acc); z-index: 2; pointer-events: none; opacity: 0;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), height .28s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.nav .star { margin-left: 4px; opacity: 0; font-size: 14px; line-height: 1; color: var(--side-mut); cursor: pointer; padding: 2px 4px; border-radius: 6px; flex: none; }
+.nav:hover .star, .nav .star.on { opacity: 1; } .nav .star.on { color: var(--side-acc); } .nav .star:hover { background: var(--side-chip); }
+.nav .badge + .star, .nav .nb + .star { margin-left: 4px; }
+.nav .nb { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; font-size: 11.5px; font-weight: 700; display: inline-grid; place-items: center; background: var(--side-chip); color: var(--side-ink); }
+.nav .nb.red { background: var(--red); color: #fff; } .nav .nb.acc { background: var(--acc); color: var(--acc-ink); }
+.sgroup.tg .gdot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; }
+.sfav { margin: 4px 0 2px; } .sfav-h { padding: 8px 18px 2px; font-size: 11.5px; font-weight: 700; color: var(--side-mut); letter-spacing: .03em; display: flex; align-items: center; gap: 6px; }
+.side-me { display: flex; align-items: center; gap: 8px; margin: auto 10px 0; padding: 10px 8px; border-top: 1px solid var(--side-line); }
+.side-me .smb { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; border: 0; background: none; color: var(--side-ink); cursor: pointer; text-align: left; padding: 6px; border-radius: 12px; }
+.side-me .smb:hover, .side-me .smt:hover, .railbtn:hover { background: var(--side-chip); }
+.side-me .smb .avatar { width: 34px; height: 34px; font-size: 12px; }
+.side-me .smn { min-width: 0; } .side-me .smn b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .side-me .smn span { font-size: 11.5px; color: var(--side-mut); }
+.side-me .smt, .railbtn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--side-line); background: none; color: var(--side-ink); cursor: pointer; display: grid; place-items: center; flex: none; font-size: 15px; }
+.brand { position: relative; } .railbtn { margin-left: auto; width: 32px; height: 32px; font-size: 14px; }
+.side-me + .side-foot { margin-top: 0; border-top: 0; padding-top: 2px; }
+@media (min-width: 901px) {
+  .app { transition: grid-template-columns .25s cubic-bezier(.2,.8,.2,1); }
+  .app.rail { grid-template-columns: 76px minmax(0, 1fr); }
+  .app.rail .brand { flex-direction: column; gap: 8px; padding: 12px 6px; } .app.rail .railbtn { margin: 0; }
+  .app.rail .brand > div, .app.rail .sfind input, .app.rail .sfind kbd, .app.rail .nav > span:not(.nb):not(.badge), .app.rail .sgroup.tg, .app.rail .side-foot,
+  .app.rail .side-me .smn, .app.rail .sfav-h, .app.rail .nav .star, .app.rail .nav .bot { display: none !important; }
+  .app.rail .sfind { justify-content: center; padding: 9px 0; margin: 10px 10px 4px; cursor: pointer; }
+  .app.rail .gitems { display: block !important; margin: 4px 0 0 !important; padding-top: 4px; border-left: 0 !important; border-top: 1px solid var(--side-line); }
+  .app.rail .gitems .nav { margin-left: 8px !important; width: calc(100% - 16px) !important; }
+  .app.rail .nav { justify-content: center; padding: 10px 0; }
+  .app.rail .nav .nb, .app.rail .nav .badge { position: absolute; top: 2px; right: 6px; margin: 0; min-width: 17px; height: 17px; font-size: 10.5px; padding: 0 4px; }
+  .app.rail .side-me { flex-direction: column; margin: auto 6px 0; padding: 8px 4px; } .app.rail .side-me .smb { justify-content: center; padding: 4px; flex: none; }
+}
+@media (max-width: 900px) { .railbtn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-ind, .app { transition: none; } }
 .nav.on svg { color: var(--side-acc); opacity: 1; }
 .nav svg { flex: none; opacity: .85; }
 .nav > span:first-of-type { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; min-width: 0; }
@@ -925,6 +959,49 @@ const CONFIG = {
     openG = g; try { localStorage.setItem("rb_nav_open", g); } catch (e) {}
     $$("[data-gi]").forEach((box) => { if (box.dataset.gi) box.style.display = box.dataset.gi === g ? "" : "none"; });
     $$("[data-g]").forEach((b) => { const o = b.dataset.g === g; b.classList.toggle("shut", !o); b.classList.toggle("open", o); });
+    requestAnimationFrame(moveInd);
+  }
+  // 🧭 v31: yon panel yordamchilari
+  const FAV = () => { try { return JSON.parse(localStorage.getItem("rb_nav_fav") || "[]").filter((k) => ITEM[k] && allowed(ITEM[k].perm)).slice(0, 8); } catch (e) { return []; } };
+  const RAIL = () => { try { return localStorage.getItem("rb_nav_rail") === "1" && innerWidth > 900; } catch (e) { return false; } };
+  function toggleFav(k) {
+    let f = FAV(); f = f.includes(k) ? f.filter((x) => x !== k) : f.concat(k).slice(-8);
+    try { localStorage.setItem("rb_nav_fav", JSON.stringify(f)); } catch (e) {}
+    $$('[data-star="' + k + '"]').forEach((st) => { st.classList.toggle("on", f.includes(k)); st.textContent = f.includes(k) ? "★" : "☆"; });
+    drawFav(); toast(f.includes(k) ? "★ Sevimlilarga qo'shildi" : "Sevimlilardan olib tashlandi");
+  }
+  function drawFav() {
+    const box = $("#sfav"); if (!box) return; const f = FAV();
+    box.innerHTML = f.length ? '<div class="sfav-h">★ Sevimlilar</div>' + f.map((k) => { const src = $('.gitems [data-page="' + k + '"]'); if (!src) return "";
+      return '<button class="nav fav' + (page === k ? " on" : "") + '" data-page="' + k + '" title="' + esc(src.title) + '" data-t="' + esc(src.dataset.t) + '">' + src.querySelector("svg").outerHTML + "<span>" + esc(src.title) + "</span></button>"; }).join("") : "";
+    $$("[data-page]", box).forEach((b) => b.onclick = () => { go(b.dataset.page); $("#side").classList.remove("open"); });
+    if (RAIL()) $$("[data-page]", box).forEach((b) => { b.setAttribute("data-tip", "★ " + b.title); b.removeAttribute("title"); });
+    requestAnimationFrame(moveInd);
+  }
+  function setRail(on) { try { localStorage.setItem("rb_nav_rail", on ? "1" : "0"); } catch (e) {} applyRail(); setTimeout(() => { moveInd(); window.dispatchEvent(new Event("resize")); }, 280); }
+  function applyRail() {
+    const app = $(".app"); if (!app) return; const on = RAIL(); app.classList.toggle("rail", on);
+    const rb = $("#railbtn"); if (rb) { rb.textContent = on ? "»" : "«"; rb.setAttribute("aria-label", on ? "Panelni yoyish" : "Panelni yig'ish"); }
+    $$(".side .nav").forEach((b) => { if (on) { if (b.title) { b.dataset.tt = b.title; b.removeAttribute("title"); } b.setAttribute("data-tip", b.dataset.tt || ""); }
+      else { if (b.dataset.tt) b.title = b.dataset.tt; b.removeAttribute("data-tip"); } });
+    requestAnimationFrame(moveInd);
+  }
+  function moveInd() {
+    const ind = $("#navind"); if (!ind) return;
+    const on = $$(".side .nav.on").find((b) => b.offsetParent && !b.classList.contains("fav")) || $$(".side .nav.on").find((b) => b.offsetParent);
+    if (!on) { ind.style.opacity = 0; return; }
+    let y = 0, el = on; while (el && el !== ind.offsetParent) { y += el.offsetTop; el = el.offsetParent; }
+    ind.style.opacity = 1; ind.style.height = (on.offsetHeight - 14) + "px"; ind.style.transform = "translateY(" + (y + 7) + "px)";
+  }
+  // 🔢 raqamli belgilar: kechikkanlar (qizil), yechish so'rovlari, sotuvga chiqarish, premium; guruhda — qizil nuqta
+  async function navBadges() {
+    if (!ME) return;
+    const t = await call("web_today"); if (!t || t.ok === false) return;
+    const M = { rentals: [t.overdue, "red", "Kechikkan ijaralar"], kassa: [t.withdrawals, "acc", "Pul yechish so'rovlari"], "b:pend": [t.pending_copies, "acc", "Sotuvga chiqarish kutilmoqda"], "b:prm": [t.premium_wait, "acc", "Premium nomzodlari"] };
+    $$("[data-nb]").forEach((b) => { const x = M[b.dataset.nb], n = x ? Number(x[0]) || 0 : 0;
+      b.textContent = n > 99 ? "99+" : n; b.classList.toggle("hidden", !n); b.className = "nb" + (n ? "" : " hidden") + (x && n ? " " + x[1] : ""); if (x) b.title = x[2]; });
+    $$("[data-gd]").forEach((d) => { const box = $('[data-gi="' + d.dataset.gd + '"]'); const any = box && ($$(".nb:not(.hidden)", box).length || $$("#pbadge:not(.hidden)", box).length);
+      d.classList.toggle("hidden", !any); });
   }
   function markCur() {
     const g = (ITEM[page] || {}).g || "";
@@ -951,22 +1028,25 @@ const CONFIG = {
     setTimeout(() => { wxLoad(); const ch = $("#wxchip"); if (ch) ch.onclick = themeModal; }, 300);   // 🌦 v23: Urganch ob-havosi
     document.title = "RentBooks — Boshqaruv";
     if (ME && "holiday" in ME) setHoliday(ME.holiday);
-    let nav = '<label class="sfind">' + IC.search + '<input id="navq" placeholder="Qidirish" autocomplete="off"><kbd>Ctrl K</kbd></label>';
+    let nav = '<label class="sfind" title="Qidirish (Ctrl+K)">' + IC.search + '<input id="navq" placeholder="Qidirish" autocomplete="off"><kbd>Ctrl K</kbd></label><div class="sfav" id="sfav"></div>';
     NAV.forEach((g) => {
       const its = g.items.filter((x) => allowed(x[3]));
       if (!its.length) return;
       const op = !g.g || g.g === openG;
-      if (g.g) nav += '<button class="sgroup tg' + (op ? " open" : " shut") + '" data-g="' + esc(g.g) + '"><span class="gic">' + (GIC[g.g] || "•") + "</span><span>" + esc(g.g) + '</span><span class="tiny" style="opacity:.85">' + its.length + "</span><i>▾</i></button>";
+      if (g.g) nav += '<button class="sgroup tg' + (op ? " open" : " shut") + '" data-g="' + esc(g.g) + '"><span class="gic">' + (GIC[g.g] || "•") + "</span><span>" + esc(g.g) + '</span><span class="gdot hidden" data-gd="' + esc(g.g) + '" title="Diqqat talab qiladigan narsa bor"></span><span class="tiny" style="opacity:.85">' + its.length + "</span><i>▾</i></button>";
       nav += '<div class="gitems" data-gi="' + esc(g.g) + '"' + (op ? "" : ' style="display:none"') + ">" + its.map((x) => {
         const bot = !VIEWS[x[0]];                     // sahifasi yo'q — hozircha faqat botda
         return '<button class="nav' + (bot ? " dim" : "") + '" data-page="' + x[0] + '" title="' + esc(x[1]) + '" data-t="' + esc(x[1].toLowerCase()) + '">' + IC[x[2]] + "<span>" + esc(x[1]) + "</span>" +
-          (x[0] === "pending" ? '<span class="badge hidden" id="pbadge">0</span>' : "") + (bot ? '<span class="bot">bot</span>' : "") + "</button>";
+          (x[0] === "pending" ? '<span class="badge hidden" id="pbadge">0</span>' : '<span class="nb hidden" data-nb="' + x[0] + '"></span>') + (bot ? '<span class="bot">bot</span>' : "") +
+          '<span class="star' + (FAV().includes(x[0]) ? " on" : "") + '" data-star="' + x[0] + '" role="button" aria-label="Sevimlilarga" title="Sevimlilarga qo\'shish / olib tashlash">' + (FAV().includes(x[0]) ? "★" : "☆") + "</span></button>";
       }).join("") + "</div>";
     });
     const ROL = ROLES;
     const se = SEASONS[season()];
-    $("#root").innerHTML = '<div class="app"><aside class="side" id="side"><div class="brand"><img src="' + LOGO + '" alt=""><div><b>RentBooks</b><span>Boshqaruv</span></div></div>' +
-      nav + '<div class="side-foot">' + se.e + " " + se.t + " · kitob ijarasi</div></aside>" +
+    $("#root").innerHTML = '<div class="app' + (RAIL() ? " rail" : "") + '"><aside class="side" id="side"><span class="nav-ind" id="navind"></span><div class="brand"><img src="' + LOGO + '" alt=""><div><b>RentBooks</b><span>Boshqaruv</span></div>' +
+      '<button class="railbtn" id="railbtn" title="Panelni yig\'ish / yoyish" aria-label="Panelni yig\'ish">' + (RAIL() ? "»" : "«") + "</button></div>" +
+      nav + '<div class="side-me"><button class="smb" id="smb" title="Profilim">' + avatarHtml() + '<span class="smn"><b>' + esc(ME.name) + "</b><span>" + esc(ROLES[ME.rol] || ME.rol) + "</span></span></button>" +
+      '<button class="smt" id="smt" title="Mavzu va fasl" aria-label="Mavzu va fasl">🎨</button></div><div class="side-foot">' + se.e + " " + se.t + " · kitob ijarasi</div></aside>" +
       '<div class="main"><header class="top"><button class="btn ghost sm burger" id="burger">' + IC.menu + "</button>" +
       '<div class="crumb" id="crumb"></div>' + '<div class="qbar" id="qbar"></div>' +
       '<span class="chip storechip" title="' + esc(ME.store ? ME.store.name : "Asosiy do'kon") + '"><span class="ab">🏬</span><span class="tt">' + esc(ME.store ? ME.store.name : "Asosiy do'kon") + "</span></span>" +
@@ -979,9 +1059,16 @@ const CONFIG = {
       '<main class="content" id="content"></main></div></div>';
     if ($("#instbtn")) $("#instbtn").onclick = installApp;                    // 💻 v26
     $$("[data-page]").forEach((b) => b.onclick = () => { go(b.dataset.page); $("#side").classList.remove("open"); });
-    $$("[data-g]").forEach((b) => b.onclick = () => setOpen(openG === b.dataset.g ? "" : b.dataset.g));
+    $$("[data-g]").forEach((b) => b.onclick = () => { setOpen(openG === b.dataset.g ? "" : b.dataset.g); });
+    // 🧭 v31: ★ sevimlilar, tor rejim, xodim kartasi, belgilar
+    $$("[data-star]").forEach((st) => st.onclick = (e) => { e.preventDefault(); e.stopPropagation(); toggleFav(st.dataset.star); });
+    $("#railbtn").onclick = () => setRail(!RAIL());
+    $("#smb").onclick = () => go("profile"); $("#smt").onclick = themeModal;
+    $(".sfind").addEventListener("click", (e) => { if (RAIL()) { e.preventDefault(); cmdk(); } });
+    drawFav(); applyRail(); setTimeout(navBadges, 700);
     // 🔎 menyudan qidirish (Ctrl+K): qidirganda hamma guruh ko'rinadi, tozalansa — yana bitta ochiq guruh
     $("#navq").oninput = (e) => {
+      setTimeout(moveInd, 0);
       const q = e.target.value.trim().toLowerCase();
       if (!q) { $$("[data-page]").forEach((b) => { b.style.display = ""; }); setOpen(openG); $$("[data-g]").forEach((b) => { b.style.display = ""; }); return; }
       $$("[data-page]").forEach((b) => { b.style.display = b.dataset.t.includes(q) ? "" : "none"; });
@@ -1224,6 +1311,8 @@ const CONFIG = {
   }
   function setBadge(n) { pendingN = n; const b = $("#pbadge"); if (b) { b.textContent = n; b.classList.toggle("hidden", !n); } }
   setInterval(() => { if (ME && document.visibilityState === "visible") refreshBadge(); }, 30000);
+  setInterval(() => { if (ME && document.visibilityState === "visible") navBadges(); }, 60000);
+  addEventListener("resize", () => { if ($(".app")) { applyRail(); } });
 
   // 📱 v31 (K10): har bir jadval katakchasiga ustun nomi (telefonda kartochka ko'rinishida chapda chiqadi)
   let labelT = null;
@@ -1246,6 +1335,7 @@ const CONFIG = {
     document.body.classList.toggle("wxpause", /^cart/.test(p) || p === "kassa");      // 🌦 kassada diqqat chalg'imasin
     setTimeout(drawQbar, 0);
     $$("[data-page]").forEach((b) => b.classList.toggle("on", b.dataset.page === p));
+    requestAnimationFrame(moveInd);
     const it_ = ITEM[p];
     if (it_ && it_.g && it_.g !== openG) setOpen(it_.g);              // ishlayotgan guruh ochiladi, qolganlari yopiladi
     markCur(); window.scrollTo(0, 0);
