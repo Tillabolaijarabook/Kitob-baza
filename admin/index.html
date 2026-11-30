@@ -95,7 +95,7 @@ a { color: var(--blue); text-decoration: none; }
 .nav.on { background: var(--side2); color: var(--side-ink); font-weight: 600; }
 /* 🧭 v31: yon panel — silliq siljiydigan faol belgi, ★ sevimlilar, raqamli belgilar, pastda xodim kartasi, tor rejim */
 .side { position: sticky; } .side > * { flex-shrink: 0; } .nav { position: relative; transition: background .15s; }   /* panel uzun bo'lsa — guruhlar siqilmaydi, aylantiriladi */
-.nav-ind { position: absolute; left: 8px; top: 0; width: 3px; height: 0; border-radius: 3px; background: var(--side-acc); z-index: 2; pointer-events: none; opacity: 0;
+.nav-ind { position: absolute; left: 4px; top: 0; width: 3px; height: 0; border-radius: 3px; background: var(--side-acc); z-index: 2; pointer-events: none; opacity: 0;
   transition: transform .28s cubic-bezier(.2,.8,.2,1), height .28s cubic-bezier(.2,.8,.2,1), opacity .2s; }
 .nav .star { margin-left: 4px; opacity: 0; font-size: 14px; line-height: 1; color: var(--side-mut); cursor: pointer; padding: 2px 4px; border-radius: 6px; flex: none; }
 .nav:hover .star, .nav .star.on { opacity: 1; } .nav .star.on { color: var(--side-acc); } .nav .star:hover { background: var(--side-chip); }
@@ -112,6 +112,21 @@ a { color: var(--blue); text-decoration: none; }
 .side-me .smt, .railbtn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--side-line); background: none; color: var(--side-ink); cursor: pointer; display: grid; place-items: center; flex: none; font-size: 15px; }
 .brand { position: relative; } .railbtn { margin-left: auto; width: 32px; height: 32px; font-size: 14px; }
 .side-me + .side-foot { margin-top: 0; border-top: 0; padding-top: 2px; }
+/* 🧭 v31: ierarxiya — 1-daraja (guruh va asosiy bo'limlar) yirik va to'q; ichki bo'limlar alohida «quti» ichida, kichikroq va xiraroq;
+   tanlangan bo'lim — urg'u rangidagi fon, qalin yozuv, rangli ikonka va ichki chiziq; ochiq guruh sarlavhasi qutiga «yopishadi» */
+.sgroup.tg { font-size: 14px; font-weight: 650; color: var(--side-ink); padding: 9px 10px; margin-top: 6px; border-radius: 12px; }
+.sgroup.tg .gic { width: 28px; height: 28px; border-radius: 9px; font-size: 14px; }
+.sgroup.tg.open { background: var(--side-chip); border-radius: 12px 12px 0 0; }
+.sgroup.tg.cur { color: var(--side-acc); }
+.gitems[data-gi]:not([data-gi=""]) { margin: 0 8px 6px; padding: 4px 0 6px; background: var(--side-chip); border-radius: 0 0 12px 12px; }
+.gitems[data-gi]:not([data-gi=""]) .nav { margin: 1px 6px 1px 12px; width: calc(100% - 18px); padding: 7px 8px; gap: 8px; font-size: 13.5px; font-weight: 500; color: var(--side-mut); }
+.gitems[data-gi]:not([data-gi=""]) .nav::before { content: ""; position: absolute; left: -7px; top: 50%; width: 6px; height: 1px; background: var(--side-line); }
+.gitems[data-gi]:not([data-gi=""]) .nav svg { width: 17px; height: 17px; }
+.gitems[data-gi]:not([data-gi=""]) .nav:hover { color: var(--side-ink); background: var(--side2); }
+.gitems[data-gi=""] .nav, .sfav .nav { font-size: 14px; font-weight: 600; }
+.side .nav.on, .gitems[data-gi]:not([data-gi=""]) .nav.on { background: color-mix(in srgb, var(--side-acc) 20%, transparent); color: var(--side-ink); font-weight: 700; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--side-acc) 35%, transparent); }
+.side .nav.on svg { color: var(--side-acc); opacity: 1; }
+html[data-mz-glass] .side :is(.nav, .sgroup, .sfind) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }   /* shisha — panelning o'ziga, har tugmaga emas */
 @media (min-width: 901px) {
   .app { transition: grid-template-columns .25s cubic-bezier(.2,.8,.2,1); }
   .app.rail { grid-template-columns: 76px minmax(0, 1fr); }
@@ -119,8 +134,9 @@ a { color: var(--blue); text-decoration: none; }
   .app.rail .brand > div, .app.rail .sfind input, .app.rail .sfind kbd, .app.rail .nav > span:not(.nb):not(.badge), .app.rail .sgroup.tg, .app.rail .side-foot,
   .app.rail .side-me .smn, .app.rail .sfav-h, .app.rail .nav .star, .app.rail .nav .bot { display: none !important; }
   .app.rail .sfind { justify-content: center; padding: 9px 0; margin: 10px 10px 4px; cursor: pointer; }
-  .app.rail .gitems { display: block !important; margin: 4px 0 0 !important; padding-top: 4px; border-left: 0 !important; border-top: 1px solid var(--side-line); }
-  .app.rail .gitems .nav { margin-left: 8px !important; width: calc(100% - 16px) !important; }
+  .app.rail .gitems { display: block !important; margin: 4px 0 0 !important; padding: 4px 0 0 !important; border-left: 0 !important; border-top: 1px solid var(--side-line); background: none !important; border-radius: 0 !important; }
+  .app.rail .gitems .nav { margin-left: 8px !important; width: calc(100% - 16px) !important; padding: 10px 0 !important; }
+  .app.rail .gitems .nav::before { display: none; }
   .app.rail .nav { justify-content: center; padding: 10px 0; }
   .app.rail .nav .nb, .app.rail .nav .badge { position: absolute; top: 2px; right: 6px; margin: 0; min-width: 17px; height: 17px; font-size: 10.5px; padding: 0 4px; }
   .app.rail .side-me { flex-direction: column; margin: auto 6px 0; padding: 8px 4px; } .app.rail .side-me .smb { justify-content: center; padding: 4px; flex: none; }
@@ -129,7 +145,7 @@ a { color: var(--blue); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .nav-ind, .app { transition: none; } }
 .nav.on svg { color: var(--side-acc); opacity: 1; }
 .nav svg { flex: none; opacity: .85; }
-.nav > span:first-of-type { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; min-width: 0; }
+.nav > span:first-of-type { white-space: normal; overflow-wrap: break-word; hyphens: auto; line-height: 1.25; min-width: 0; }
 .nav .badge { margin-left: auto; background: var(--acc); color: var(--acc-ink); border-radius: 10px; padding: 0 7px; font-size: 11.5px; font-weight: 650; }
 .sgroup.tg { display: flex; align-items: center; gap: 8px; width: calc(100% - 16px); margin: 6px 8px 0; padding: 9px 10px; border: 0; border-radius: 9px; background: none; cursor: pointer; text-align: left; }
 .sgroup.tg:hover { color: var(--side-ink); background: var(--side-chip); }
@@ -139,7 +155,7 @@ a { color: var(--blue); text-decoration: none; }
 .sgroup.tg.cur { color: var(--side-acc); background: var(--side-chip); }
 .sgroup.tg.cur .gic { background: var(--acc); color: var(--acc-ink); }
 .gitems { overflow: hidden; margin: 2px 0 4px; }
-.gitems.cur { border-left: 2px solid var(--side-acc); margin-left: 18px; } .gitems.cur .nav { margin-left: 4px; width: calc(100% - 12px); }
+.gitems.cur { } .gitems.cur .nav { margin-left: 4px; width: calc(100% - 12px); }
 .nav .bot { margin-left: auto; font-size: 11px; font-weight: 650; color: var(--side-mut); border: 1px solid var(--side-line); border-radius: 6px; padding: 0 5px; }
 .nav.dim span:first-of-type { color: var(--side-mut); }
 .sfind { margin: 12px 12px 4px; display: flex; align-items: center; gap: 8px; background: var(--side2); border: 1px solid var(--side-line); border-radius: 9px; padding: 7px 10px; color: var(--side-mut); }
@@ -990,8 +1006,8 @@ const CONFIG = {
     const ind = $("#navind"); if (!ind) return;
     const on = $$(".side .nav.on").find((b) => b.offsetParent && !b.classList.contains("fav")) || $$(".side .nav.on").find((b) => b.offsetParent);
     if (!on) { ind.style.opacity = 0; return; }
-    let y = 0, el = on; while (el && el !== ind.offsetParent) { y += el.offsetTop; el = el.offsetParent; }
-    ind.style.opacity = 1; ind.style.height = (on.offsetHeight - 14) + "px"; ind.style.transform = "translateY(" + (y + 7) + "px)";
+    let y = 0, x = 0, el = on; while (el && el !== ind.offsetParent) { y += el.offsetTop; x += el.offsetLeft; el = el.offsetParent; }
+    ind.style.opacity = 1; ind.style.height = (on.offsetHeight - 16) + "px"; ind.style.transform = "translate(" + (x - 4) + "px," + (y + 8) + "px)";
   }
   // 🔢 raqamli belgilar: kechikkanlar (qizil), yechish so'rovlari, sotuvga chiqarish, premium; guruhda — qizil nuqta
   async function navBadges() {
