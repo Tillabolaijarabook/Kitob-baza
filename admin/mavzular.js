@@ -1,5 +1,5 @@
 /* VERSIYA: v31 · 🎨 RentBooks MAVZULARI — sayt (javon.html), Mini App va admin panel uchun BITTA fayl.
- * ⚠️ Bir xil nusxasi admin papkasida ham turadi (admin_sayt/mavzular.js) — o'zgartirsangiz ikkalasini ham yangilang.
+ * Admin panel uchun nusxasini (admin/mavzular.js) saytni yig'ish skripti o'zi qo'yadi (deploy/sayt_yig.py) — manbada bitta fayl.
  *
  * Mavzu = bir nechta asosiy rang. Qolgan hamma ranglar (kartalar, chiziqlar, ogohlantirishlar, yon panel…) shulardan
  * avtomatik hisoblanadi. Shuning uchun YANGI MAVZU qo'shish oson:
