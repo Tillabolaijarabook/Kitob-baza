@@ -36,8 +36,8 @@
 html.is-app .instbtn { display: none !important; }   /* 💻 v26: ilova ichida o'rnatish tugmasi kerak emas */
 :root {
   /* 🌿 v23: yumshoq mavzu — ko'zni charchatmaydi: sof oq va qop-qora yo'q, ranglar xira, kontrast yetarli (WCAG AA) */
-  --side: #ECEAE4; --side2: #E1DED6; --side-ink: #2E333E; --side-mut: #727886; --side-line: #DCD8CE; --side-acc: #A8752B; --side-chip: rgba(40,46,60,.06);
-  --bg: #F3F2EE; --card: #FCFBF8; --line: #E4E1D9; --line2: #DCE3EC; --hover: #F6F5F1; --ink: #2C313C; --mut: #666C7A; --soft: #9EA3AE;
+  --side: #ECEAE4; --side2: #E1DED6; --side-ink: #2E333E; --side-mut: #5B606B; --side-line: #DCD8CE; --side-acc: #805921; --side-chip: rgba(40,46,60,.06);
+  --bg: #F3F2EE; --card: #FCFBF8; --line: #E4E1D9; --line2: #DCE3EC; --hover: #F6F5F1; --ink: #2C313C; --mut: #666C7A; --soft: #686D79;
   --acc: #E2B15A; --acc-ink: #2E2310; --blue: #4461BD; --blue-bg: #ECEFF8;
   --gold: #E2B15A; --brand: #DB8460; --brand2: #CC6466;
   --hero-ink: #2C313C; --hero-btn: rgba(255,255,255,.62); --hero-btn-b: rgba(44,49,60,.12); --hero-btn-h: rgba(255,255,255,.92); --fx: "✦";
@@ -51,7 +51,7 @@ body[data-mode="dark"] {
   --side: #13161C; --side2: #1D2129; --side-ink: #D9DDE5; --side-mut: #8790A2; --side-line: #262B35; --side-acc: #E2B15A; --side-chip: rgba(255,255,255,.06);
   --hero-ink: #F2F4F8; --hero-btn: rgba(255,255,255,.12); --hero-btn-b: rgba(255,255,255,.26); --hero-btn-h: rgba(255,255,255,.22);
   --wxp: rgba(255,255,255,.62); --wxs: rgba(255,255,255,.92); --wxs-sh: transparent; --wxf: rgba(255,255,255,.22); --wxd: rgba(226,196,140,.5);
-  --bg: #181B21; --card: #20242C; --line: #2E333D; --line2: #2E333D; --hover: #262A33; --ink: #E2E5EB; --mut: #A2A9B6; --soft: #6E7585;
+  --bg: #181B21; --card: #20242C; --line: #2E333D; --line2: #2E333D; --hover: #262A33; --ink: #E2E5EB; --mut: #A2A9B6; --soft: #8A91A0;
   --blue: #8FA6EE; --blue-bg: #273049; --ok: #74C295; --ok-bg: #1F3328; --warn: #DDB06A; --warn-bg: #3A3122; --red: #EC9187; --red-bg: #3C2523;
   --shadow: rgba(0,0,0,.35); color-scheme: dark;
   --hc: #9DB6E8; --hc2: #8EA2C4;
@@ -106,11 +106,11 @@ a { color: var(--blue); text-decoration: none; }
 .sgroup.tg.cur .gic { background: var(--acc); color: var(--acc-ink); }
 .gitems { overflow: hidden; margin: 2px 0 4px; }
 .gitems.cur { border-left: 2px solid var(--side-acc); margin-left: 18px; } .gitems.cur .nav { margin-left: 4px; width: calc(100% - 12px); }
-.nav .bot { margin-left: auto; font-size: 10px; font-weight: 650; color: var(--side-mut); border: 1px solid var(--side-line); border-radius: 6px; padding: 0 5px; }
+.nav .bot { margin-left: auto; font-size: 11px; font-weight: 650; color: var(--side-mut); border: 1px solid var(--side-line); border-radius: 6px; padding: 0 5px; }
 .nav.dim span:first-of-type { color: var(--side-mut); }
 .sfind { margin: 12px 12px 4px; display: flex; align-items: center; gap: 8px; background: var(--side2); border: 1px solid var(--side-line); border-radius: 9px; padding: 7px 10px; color: var(--side-mut); }
 .sfind input { background: none; border: 0; outline: none; color: var(--side-ink); width: 100%; font-size: 13px; }
-.sfind kbd { font: 700 10px/1.2 inherit; border: 1px solid var(--side-line); border-radius: 5px; padding: 2px 5px; white-space: nowrap; flex: none; }
+.sfind kbd { font: 700 11px/1.2 inherit; border: 1px solid var(--side-line); border-radius: 5px; padding: 2px 5px; white-space: nowrap; flex: none; }
 .sfind svg { flex: none; }
 .input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--soft); }
 .paybtn { flex: 1; min-width: 110px; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px; font-weight: 600; cursor: pointer; }
@@ -203,14 +203,15 @@ body.wxpause .wx, body.nowx .wx { display: none; }
 @media (max-width: 1300px) { .cart-wm { display: none; } }
 @media (max-width: 1200px) and (min-width: 901px) { .ubtn > div:first-child { display: none; } }
 /* 🛒/📖 v31 (U01): sotuv va ijara savatlari — har biri o'z rangida, adashmaslik uchun */
-:root { --t-sotuv: #1E9A5B; --t-ijara: #2F64D6; }
+:root { --t-sotuv: #187B49; --t-ijara: #2F64D6; }
+body[data-mode="dark"] { --t-sotuv: #4CC38A; --t-ijara: #7FA2EE; }   /* 🍎 v31: tungi rejimda ham kontrast ≥ 4.5:1 */
 .qbar .qb.new[data-qnew="sotuv"] { border-color: var(--t-sotuv); color: var(--t-sotuv); }
 .qbar .qb.new[data-qnew="ijara"] { border-color: var(--t-ijara); color: var(--t-ijara); }
 .qbar .qb.new[data-qnew="sotuv"]:hover { background: color-mix(in srgb, var(--t-sotuv) 12%, var(--card)); }
 .qbar .qb.new[data-qnew="ijara"]:hover { background: color-mix(in srgb, var(--t-ijara) 12%, var(--card)); }
 .qbar .qt { background: color-mix(in srgb, var(--cc) 9%, var(--bg)); }
 .qbar .qt.on { background: color-mix(in srgb, var(--cc) 14%, var(--card)); }
-.qbar .qt b.tk { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: var(--cc); }
+.qbar .qt b.tk { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--cc); }
 .ctype { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; background: var(--cc); color: #fff; font-size: 15px; font-weight: 800; letter-spacing: .08em; vertical-align: middle; }
 .ctype-note { display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--cc); vertical-align: middle; }
 .cart-page .cart-grid > .col > .card:first-child, .cart-page .cart-grid > .card { border-top: 3px solid var(--cc); }
@@ -305,6 +306,36 @@ tr.click { cursor: pointer; }
 .legend { display: flex; gap: 14px; font-size: 12px; color: var(--mut); }
 /* 📊 v31: grafiklar (SVG, mavzu ranglariga moslashadi) */
 .ch { display: block; width: 100%; height: auto; overflow: visible; }
+body { --ch1: var(--blue); --ch2: var(--ok); --ch3: var(--acc); --ch4: var(--red); --ch5: #8E44AD; --ch6: #3FA7A0; }   /* mavzu o'zgartiradi */
+.ch.nodot .cp { opacity: 0; } .ch.nodot g.hv:hover .cp { opacity: 1; }
+.mzrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+/* 🔎 v31: buyruqlar oynasi (Ctrl+K) — bo'limlar, kitoblar, mijozlar, nusxa kodi bitta joyda */
+.cmdk-ov { align-items: flex-start !important; padding-top: 10vh; }
+.cmdk { width: min(640px, 94vw); background: linear-gradient(var(--card), var(--card)), var(--bg); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.35); overflow: hidden; display: flex; flex-direction: column; max-height: 76vh; }
+.cmdk-in { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); color: var(--mut); }
+.cmdk-in input { flex: 1; border: 0; outline: none; background: none; font-size: 17px; color: var(--ink); min-width: 0; }
+.cmdk-in kbd, .cmdk-ft kbd { font: 650 11px/1.2 inherit; border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; color: var(--mut); }
+.cmdk-tk { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.cmdk-tk button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--ink); min-height: 30px; }
+.cmdk-tk button.on { background: var(--acc); color: var(--acc-ink); border-color: transparent; }
+.cmdk-res { overflow-y: auto; padding: 6px; }
+.cmdk-g { font-size: 11.5px; font-weight: 700; color: var(--mut); padding: 10px 10px 4px; text-transform: uppercase; letter-spacing: .04em; }
+.cmdk-it { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 0; background: none; border-radius: 10px; padding: 9px 10px; cursor: pointer; color: var(--ink); min-height: 44px; }
+.cmdk-it .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--hover); flex: none; font-size: 15px; }
+.cmdk-it b { font-weight: 600; display: block; } .cmdk-it small { color: var(--mut); font-size: 12px; }
+.cmdk-it.sel, .cmdk-it:hover { background: color-mix(in srgb, var(--acc) 16%, transparent); }
+.cmdk-ft { display: flex; gap: 14px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mut); flex-wrap: wrap; }
+.cmdk-empty { padding: 26px; text-align: center; color: var(--mut); }
+/* ↩ v31: «Bekor qilish» paneli — xato amaldan keyin 10 soniya (superadmin) */
+#undobar { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140%); z-index: 90; display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 16px; border-radius: 14px;
+  background: var(--ink); color: var(--bg); box-shadow: 0 14px 40px rgba(0,0,0,.3); font-size: 14px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+#undobar.on { transform: translate(-50%, 0); }
+#undobar button { border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer; background: var(--acc); color: var(--acc-ink); min-height: 36px; }
+#undobar i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--bg) 35%, transparent); border-top-color: var(--bg); animation: ubspin 10s linear forwards; }
+@keyframes ubspin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { #undobar { transition: none; } #undobar i { animation: none; } }
+.mzsw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
+.mzsw.on { box-shadow: 0 0 0 2px var(--ink); }
 .ch .cg { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
 .ch .cy, .ch .cx { font-size: 11px; fill: var(--mut); font-family: inherit; }
 .ch .cy { text-anchor: end; } .ch .cx { text-anchor: middle; }
@@ -316,7 +347,7 @@ tr.click { cursor: pointer; }
 .dnut svg { width: 150px; height: 150px; flex: 0 0 auto; }
 .dnut svg circle.sg { transition: stroke-width .15s, opacity .15s; cursor: pointer; } .dnut svg circle.sg:hover { stroke-width: 24; }
 .dnut text { pointer-events: none; }
-.dnut .c1 { font-size: 15px; font-weight: 750; fill: var(--ink); text-anchor: middle; } .dnut .c2 { font-size: 10px; fill: var(--mut); text-anchor: middle; }
+.dnut .c1 { font-size: 15px; font-weight: 750; fill: var(--ink); text-anchor: middle; } .dnut .c2 { font-size: 11px; fill: var(--mut); text-anchor: middle; }
 .dnl { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
 .dnl div { display: flex; align-items: center; gap: 8px; } .dnl i { width: 10px; height: 10px; border-radius: 3px; flex: 0 0 auto; }
 .dnl span { flex: 1; color: var(--mut); } .dnl b { font-weight: 700; } .dnl small { color: var(--mut); width: 38px; text-align: right; }
@@ -327,9 +358,15 @@ tr.click { cursor: pointer; }
 .fun { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 .fun .st { position: relative; margin: 0 auto; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; color: #fff; font-size: 13.5px; font-weight: 650; min-width: 180px; max-width: 100%; transition: width .6s; }
 .fun .st small { font-weight: 600; opacity: .9; } .fun .cv { text-align: center; font-size: 11.5px; color: var(--mut); }
-.heat { display: grid; grid-template-columns: 26px repeat(15, 1fr); gap: 3px; margin-top: 10px; font-size: 10.5px; color: var(--mut); }
+.heat { display: grid; grid-template-columns: 26px repeat(15, 1fr); gap: 3px; margin-top: 10px; font-size: 11px; color: var(--mut); }
 .heat i { height: 22px; border-radius: 5px; background: var(--hover); cursor: default; } .heat span { display: grid; place-items: center; }
 .hsp { display: block; width: 100%; height: 34px; margin-top: 6px; }
+.htool .btn.sm { min-width: 32px; min-height: 32px; }   /* 🍎 bosish maydoni ≥ 28px (kompyuter) */
+/* 🍎 v31: telefon/kompyuterda «Yuqori kontrast» yoqilsa — xira matnlar to'qroq */
+@media (prefers-contrast: more) {
+  :root, body { --mut: #4F5462; --soft: #575C68; --side-mut: #474C57; --line: #C9C5BB; }
+  body[data-mode="dark"] { --mut: #C3C9D4; --soft: #AEB4C0; --side-mut: #B9C0CC; --line: #4A505C; }
+}
 #chtip { position: fixed; z-index: 99; pointer-events: none; padding: 7px 10px; border-radius: 10px; background: rgba(20,22,28,.92); color: #fff; font-size: 12px; line-height: 1.4; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .12s; max-width: 260px; }
 #chtip.on { opacity: 1; }
 .skel { background: linear-gradient(90deg, var(--hover), var(--card), var(--hover)); background-size: 200% 100%; animation: skl 1.2s infinite; }
@@ -383,7 +420,7 @@ body[data-holiday] .login { background: var(--hero); }
 .mchart .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; min-width: 0; }
 .mchart .stk { width: 100%; max-width: 22px; display: flex; flex-direction: column-reverse; border-radius: 4px 4px 0 0; overflow: hidden; min-height: 2px; background: var(--hover); }
 .mchart .stk i { display: block; width: 100%; }
-.mchart .col span { font-size: 10px; color: var(--soft); }
+.mchart .col span { font-size: 11px; color: var(--soft); }
 .mchart .col:hover .stk { outline: 2px solid var(--blue-bg); }
 .pf-row td { vertical-align: top; }
 .typepill { display: inline-flex; gap: 4px; align-items: center; }
@@ -529,6 +566,16 @@ const CONFIG = {
     return t;
   };
   let tt;
+  // ↩ v31: muhim amaldan keyin 10 soniya «Bekor qilish» (superadmin; «Amalni bekor qilish» sahifasiga olib boradi)
+  const UNDOABLE = { give: "Kitob berildi", ret: "Kitob qabul qilindi", cart_checkout: "Savat yakunlandi" };
+  let ubT = 0;
+  function undoBar(what) {
+    if (!ME || !ME.super) return;
+    let u = $("#undobar"); if (!u) { u = document.createElement("div"); u.id = "undobar"; u.setAttribute("role", "status"); document.body.appendChild(u); }
+    u.innerHTML = "<i aria-hidden=\"true\"></i><span>✅ " + esc(what) + '</span><button type="button">↩ Bekor qilish</button>';
+    $("button", u).onclick = () => { u.classList.remove("on"); go("b:undo"); };
+    requestAnimationFrame(() => u.classList.add("on")); clearTimeout(ubT); ubT = setTimeout(() => u.classList.remove("on"), 10000);
+  }
   function toast(msg, err) {
     const t = $("#toast"); t.textContent = msg; t.className = "toast" + (err ? " err" : ""); clearTimeout(tt);
     tt = setTimeout(() => t.classList.add("hidden"), err ? 6000 : 3500);
@@ -558,6 +605,7 @@ const CONFIG = {
     if (j && j.error === "PIN_KERAK" && action !== "pin" && !(body && body._pinRetry)) {
       if (await pinModal()) return api(action, Object.assign({}, body, { _pinRetry: true }));
     }
+    if (j && j.ok !== false && UNDOABLE[action]) setTimeout(() => undoBar(UNDOABLE[action]), 400);   // ↩ v31
     return j;
   }
   function pinModal() {
@@ -668,10 +716,18 @@ const CONFIG = {
     const b = document.body;
     const HV = { "--hero-ink": "#F2F4F8", "--hero-btn": "rgba(255,255,255,.12)", "--hero-btn-b": "rgba(255,255,255,.26)", "--hero-btn-h": "rgba(255,255,255,.22)" };
     delete b.dataset.holiday; b.style.removeProperty("--hero"); b.style.removeProperty("--acc"); Object.keys(HV).forEach((k) => b.style.removeProperty(k));
+    if (b.dataset.accSet) { ["--acc-ink", "--ch1"].forEach((k) => b.style.removeProperty(k)); delete b.dataset.accSet; }   // avvalgi sevimli rang
     const mz = window.RB_MAVZU ? RB_MAVZU.apply("admin", b, preview || THEME.palette) : { dark: null };
     b.dataset.mode = (preview ? mz.dark : isDark()) ? "dark" : "light";
     b.dataset.season = season();
     b.classList.toggle("nofx", !THEME.fx);
+    // 🔠 matn o'lchami (A / A+ / A++) × mavzu zichligi; 🎯 sevimli urg'u rangi
+    const h_ = document.documentElement, dz = window.RB_MAVZU && RB_MAVZU.design(preview || THEME.palette), z = (Number(THEME.fs) || 1) * ((dz && dz.dens) || 1);
+    if (Math.abs(z - 1) > 0.001) { h_.setAttribute("data-mz-zoom", ""); h_.style.setProperty("--mz-zoom", z.toFixed(3)); } else { h_.removeAttribute("data-mz-zoom"); h_.style.removeProperty("--mz-zoom"); }
+    if (THEME.acc && /^#[0-9a-f]{6}$/i.test(THEME.acc) && !preview && window.RB_MAVZU) {
+      b.style.setProperty("--acc", THEME.acc); b.style.setProperty("--ch1", THEME.acc);
+      b.style.setProperty("--acc-ink", RB_MAVZU.contrast(THEME.acc, "#ffffff") >= RB_MAVZU.contrast(THEME.acc, "#111111") ? "#ffffff" : "#111111"); b.dataset.accSet = "1";
+    }
     if (holOn() && !preview) { b.dataset.holiday = HOL.mavzu; b.style.setProperty("--hero", holVis().hero); b.style.setProperty("--acc", holVis().acc); Object.entries(HV).forEach(([k, v]) => b.style.setProperty(k, v)); }
   }
   // akkauntdagi mavzu va admin yaratgan qo'shimcha mavzular (bazadan) — kirgandan keyin bir marta
@@ -900,7 +956,7 @@ const CONFIG = {
       const its = g.items.filter((x) => allowed(x[3]));
       if (!its.length) return;
       const op = !g.g || g.g === openG;
-      if (g.g) nav += '<button class="sgroup tg' + (op ? " open" : " shut") + '" data-g="' + esc(g.g) + '"><span class="gic">' + (GIC[g.g] || "•") + "</span><span>" + esc(g.g) + '</span><span class="tiny" style="opacity:.6">' + its.length + "</span><i>▾</i></button>";
+      if (g.g) nav += '<button class="sgroup tg' + (op ? " open" : " shut") + '" data-g="' + esc(g.g) + '"><span class="gic">' + (GIC[g.g] || "•") + "</span><span>" + esc(g.g) + '</span><span class="tiny" style="opacity:.85">' + its.length + "</span><i>▾</i></button>";
       nav += '<div class="gitems" data-gi="' + esc(g.g) + '"' + (op ? "" : ' style="display:none"') + ">" + its.map((x) => {
         const bot = !VIEWS[x[0]];                     // sahifasi yo'q — hozircha faqat botda
         return '<button class="nav' + (bot ? " dim" : "") + '" data-page="' + x[0] + '" title="' + esc(x[1]) + '" data-t="' + esc(x[1].toLowerCase()) + '">' + IC[x[2]] + "<span>" + esc(x[1]) + "</span>" +
@@ -932,6 +988,7 @@ const CONFIG = {
       $$("[data-gi]").forEach((box) => { const any = $$("[data-page]", box).some((b) => b.style.display !== "none"); box.style.display = any ? "" : "none";
         const gb = $('[data-g="' + box.dataset.gi + '"]'); if (gb) gb.style.display = any ? "" : "none"; });
     };
+    const kb = $(".sfind kbd"); if (kb) { kb.style.cursor = "pointer"; kb.title = "Hamma joydan qidirish"; kb.onclick = (e) => { e.preventDefault(); cmdk($("#navq").value.trim()); }; }
     $("#navq").onkeydown = (e) => { if (e.key === "Enter") { const f = $$("[data-page]").find((b) => b.style.display !== "none" && b.offsetParent); if (f) { f.click(); e.target.value = ""; e.target.oninput({ target: e.target }); } } };
     $("#ubtn").onclick = (e) => { e.stopPropagation(); userMenu(); };
     $("#reload").onclick = () => go(page);
@@ -957,7 +1014,77 @@ const CONFIG = {
     if (!openG && ITEM[page] && ITEM[page].g) setOpen(ITEM[page].g);
     refreshBadge();
   }
-  document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && $("#navq")) { e.preventDefault(); $("#navq").focus(); } });
+  document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && ME) { e.preventDefault(); cmdk(); } });
+  // =====================================================================================================
+  // 🔎 v31: BUYRUQLAR OYNASI (Ctrl+K) — bo'limlar, kitoblar, mijozlar (ism / telefon / kod), nusxa kodi; filtr belgilari,
+  //    oxirgi qidiruvlar, klaviatura bilan boshqarish (↑ ↓ Enter Esc). Vakolat yo'q bo'limlar ko'rinmaydi.
+  // =====================================================================================================
+  function cmdk(q0) {
+    if ($("#cmdk")) { $("#cmq").focus(); return; }
+    const RK = "rb_cmdk_recent";
+    const recent = () => { try { return JSON.parse(localStorage.getItem(RK) || "[]").slice(0, 6); } catch (e) { return []; } };
+    const remember = (q) => { if (!q || q.length < 2) return; try { localStorage.setItem(RK, JSON.stringify([q].concat(recent().filter((x) => x !== q)).slice(0, 6))); } catch (e) {} };
+    const SC = [["all", "Hammasi"], ["page", "📄 Bo'limlar"], ["book", "📚 Kitoblar"], ["user", "👥 Mijozlar"], ["code", "🏷 Nusxa kodi"]];
+    const ov = document.createElement("div"); ov.className = "ov cmdk-ov"; ov.id = "cmdk";
+    ov.innerHTML = '<div class="cmdk" role="dialog" aria-label="Qidiruv"><div class="cmdk-in">' + IC.search + '<input id="cmq" placeholder="Bo\'lim, kitob, mijoz, telefon yoki nusxa kodi…" autocomplete="off" aria-label="Qidiruv"><kbd>Esc</kbd></div>' +
+      '<div class="cmdk-tk">' + SC.map((x, i) => '<button type="button" data-sc="' + x[0] + '" class="' + (i ? "" : "on") + '">' + x[1] + "</button>").join("") + "</div>" +
+      '<div class="cmdk-res" id="cmr" role="listbox"></div><div class="cmdk-ft"><span><kbd>↑</kbd> <kbd>↓</kbd> tanlash</span><span><kbd>Enter</kbd> ochish</span><span><kbd>Esc</kbd> yopish</span></div></div>';
+    document.body.appendChild(ov);
+    let scope = "all", items = [], sel = 0, tok = 0;
+    const close = () => { ov.remove(); document.removeEventListener("keydown", onKey, true); };
+    ov.addEventListener("mousedown", (e) => { if (e.target === ov) close(); });
+    const pages = () => $$(".side [data-page]").map((b) => ({ k: "page", t: b.title || b.textContent.trim(), key: b.dataset.page, ic: "📄" }));
+    const QUICK = [["cart_s", "🛒", "Yangi sotuv"], ["cart_r", "📖", "Ijara berish"], ["pending", "📥", "Bronlar"], ["scan", "🔎", "Nusxa kodi bo'yicha"], ["kassa", "💰", "Kassa"]];
+    const draw = () => {
+      const box = $("#cmr", ov); if (!items.length) { box.innerHTML = '<div class="cmdk-empty">' + ($("#cmq", ov).value.trim().length < 2 ? "Kamida 2 ta harf yozing" : "Hech narsa topilmadi") + "</div>"; return; }
+      let h = "", g = "";
+      items.forEach((it, i) => { if (it.g !== g) { g = it.g; h += '<div class="cmdk-g">' + esc(g) + "</div>"; }
+        h += '<button type="button" class="cmdk-it' + (i === sel ? " sel" : "") + '" role="option" aria-selected="' + (i === sel) + '" data-i="' + i + '"><span class="ic">' + it.ic + "</span><span><b>" + esc(it.t) + "</b>" + (it.sub ? "<small>" + esc(it.sub) + "</small>" : "") + "</span></button>"; });
+      box.innerHTML = h;
+      $$("[data-i]", box).forEach((b) => { b.onclick = () => run(items[+b.dataset.i]); b.onmousemove = () => { if (sel !== +b.dataset.i) { sel = +b.dataset.i; draw(); } }; });
+      const cur = $(".cmdk-it.sel", box); if (cur) cur.scrollIntoView({ block: "nearest" });
+    };
+    const run = (it) => {
+      if (!it) return; const q = $("#cmq", ov).value.trim();
+      if (it.k === "recent") { $("#cmq", ov).value = it.t; search(); return; }
+      remember(q); close();
+      if (it.k === "page") go(it.key);
+      else if (it.k === "book") bookEditor(it.id, () => {});
+      else if (it.k === "user") userModal(it.id);
+      else if (it.k === "code") { go("scan"); setTimeout(() => { const i = $("#cc"); if (i) { i.value = it.code; const f = $("#find"); if (f) f.click(); } }, 300); }
+    };
+    const search = debounce(async () => {
+      const q = $("#cmq", ov).value.trim(), my = ++tok, ql = q.toLowerCase(); sel = 0;
+      if (q.length < 2) {
+        items = recent().map((x) => ({ g: "Oxirgi qidiruvlar", k: "recent", t: x, ic: "🕘" }))
+          .concat(QUICK.filter((x) => ITEM[x[0]] && allowed(ITEM[x[0]].perm)).map((x) => ({ g: "Tezkor", k: "page", key: x[0], t: x[2], ic: x[1] })));
+        return draw();
+      }
+      const out = [];
+      if (scope === "all" || scope === "page") pages().filter((p_) => p_.t.toLowerCase().includes(ql)).slice(0, 6).forEach((p_) => out.push(Object.assign({ g: "Bo'limlar" }, p_)));
+      if ((scope === "all" || scope === "code") && /^[A-Za-zА-Яа-я'ʻ]{2,}[-\s]?\d{1,5}$/.test(q)) out.push({ g: "Nusxa kodi", k: "code", code: normCode(q), t: normCode(q), sub: "Nusxani topish — holati, kimda, tarixi", ic: "🏷" });
+      items = out.slice(); draw();
+      const jobs = [];
+      if (scope === "all" || scope === "book") jobs.push(api("books", { q, limit: 6 }).then((r) => (r && r.items || []).slice(0, 6).map((x) => ({ g: "Kitoblar", k: "book", id: x.id, t: x.title,
+        sub: [x.author, x.total != null ? x.total + " nusxa" : "", x.free != null ? x.free + " bo'sh" : ""].filter(Boolean).join(" · "), ic: "📚" }))).catch(() => []));
+      if (scope === "all" || scope === "user") jobs.push(api("users", { q }).then((r) => (r && r.items || []).slice(0, 6).map((x) => ({ g: "Mijozlar", k: "user", id: x.id, t: x.name || x.user_code,
+        sub: [x.user_code, x.phone].filter(Boolean).join(" · "), ic: "👤" }))).catch(() => []));
+      const res = await Promise.all(jobs); if (my !== tok || !ov.isConnected) return;
+      items = out.concat(...res); draw();
+    }, 220);
+    const onKey = (e) => {
+      if (!ov.isConnected) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); draw(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(0, sel - 1); draw(); }
+      else if (e.key === "Enter") { e.preventDefault(); run(items[sel]); }
+    };
+    document.addEventListener("keydown", onKey, true);
+    $("#cmq", ov).oninput = search;
+    $$("[data-sc]", ov).forEach((b) => b.onclick = () => { scope = b.dataset.sc; $$("[data-sc]", ov).forEach((x) => x.classList.toggle("on", x === b)); $("#cmq", ov).focus(); search(); });
+    if (q0) $("#cmq", ov).value = q0;
+    $("#cmq", ov).focus(); search();
+  }
   async function refreshBadge() {
     if (!ME || !can("kitob_berish", "dokon_sotish", "bron_bekor")) return;
     const d = await api("dashboard");
@@ -1023,6 +1150,15 @@ const CONFIG = {
       call("web_ui_theme_set", { p_theme: THEME.palette }).then((r) => { if (r && r.ok === false && r.error !== "UNKNOWN_ACTION") toast(errText(r), true); });
     });
     if ($("#mznew", m.el)) $("#mznew", m.el).onclick = () => { m.close(); mzEditor(null); };
+    // 🔠 matn o'lchami va 🎯 sevimli rang (shu kompyuterda)
+    const ux = document.createElement("div"); ux.className = "col"; ux.style.gap = "8px";
+    const ACC = ["", "#E2B15A", "#F2622E", "#E0533A", "#D9577F", "#8B7BE0", "#4F8CFF", "#1F7FA8", "#2F9E69", "#6B5440"];
+    ux.innerHTML = '<b class="small">🔠 Matn o\'lchami</b><div class="mzrow">' + [[1, "A — odatiy"], [1.1, "A+ — kattaroq"], [1.2, "A++ — katta"]].map((x) => '<button class="paybtn' + ((Number(THEME.fs) || 1) === x[0] ? " on" : "") + '" data-fs="' + x[0] + '" style="font-size:' + (13 * x[0]) + 'px">' + x[1] + "</button>").join("") + "</div>" +
+      '<b class="small">🎯 Sevimli rang <span class="muted" style="font-weight:400">— tugmalar, belgilar va grafikning asosiy chizig\'i</span></b><div class="mzrow">' +
+      ACC.map((c) => '<button class="mzsw' + ((THEME.acc || "") === c ? " on" : "") + '" data-ac="' + c + '" title="' + (c || "Mavzu rangi") + '" aria-label="' + (c ? "Rang " + c : "Mavzu rangi") + '" style="background:' + (c || "conic-gradient(var(--acc) 0 50%, var(--card) 0)") + '"></button>').join("") + "</div>";
+    m.el.querySelector(".mb").insertBefore(ux, m.el.querySelector(".mb").children[2] || null);
+    $$("[data-fs]", ux).forEach((b) => b.onclick = () => { THEME.fs = Number(b.dataset.fs); saveTheme(); $$("[data-fs]", ux).forEach((x) => x.classList.toggle("on", x === b)); renderApp(); });
+    $$("[data-ac]", ux).forEach((b) => b.onclick = () => { THEME.acc = b.dataset.ac || null; saveTheme(); $$("[data-ac]", ux).forEach((x) => x.classList.toggle("on", x === b)); renderApp(); });
     $$("[data-mzed]", m.el).forEach((b) => b.onclick = () => { m.close(); mzEditor(RB_MAVZU.get(b.dataset.mzed)); });
     $("#tfx", m.el).onchange = (e) => { THEME.fx = e.target.checked; saveTheme(); };
     $$("[data-wxm]", m.el).forEach((b) => b.onclick = () => { const v = b.dataset.wxm; THEME.wx = v === "off" ? false : v === "color" ? "color" : true; saveTheme(); wxLoad();
@@ -1034,6 +1170,8 @@ const CONFIG = {
     const tk = Object.assign({ dark: false, bg: "#f3f2ee", bg2: "#c9d6f0", bg3: "#f0d9c9", card: "#ffffff", cardA: 1, ink: "#2c313c", muted: "#666c7a", accent: "#e2b15a", side: "#ecebe6", blur: 0, radius: 14, style: "soft" },
       t && t.t ? RB_MAVZU.clean(t.t) : {});
     const col = (k, label) => '<label class="col small" style="gap:4px">' + label + '<input type="color" data-k="' + k + '" value="' + esc(tk[k] || "#888888") + '" style="width:100%;height:38px;border:0;background:none;padding:0"></label>';
+    const tt = (t && t.t) || {};
+    const sel = (k, label, opts) => '<label class="col small" style="gap:4px">' + label + '<select class="input" data-sel="' + k + '">' + opts.map((x) => '<option value="' + x[0] + '"' + ((tt[k] || "") === x[0] ? " selected" : "") + ">" + x[1] + "</option>").join("") + "</select></label>";
     const rng = (k, label, lo, hi, v) => '<label class="col small" style="gap:2px">' + label + ' <span class="muted" data-v="' + k + '">' + v + '</span><input type="range" data-r="' + k + '" min="' + lo + '" max="' + hi + '" value="' + v + '"></label>';
     const m = modal(t ? "✏️ Mavzuni tahrirlash" : "＋ Yangi mavzu",
       '<div class="row"><input class="input" id="mzn" placeholder="Nomi (masalan: Yalpiz)" maxlength="40" value="' + esc(t ? t.name : "") + '" style="flex:1">' +
@@ -1045,6 +1183,13 @@ const CONFIG = {
       '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">' + rng("cardA", "Karta zichligi %", 5, 100, Math.round(tk.cardA * 100)) +
       rng("blur", "Shisha xiraligi px", 0, 30, tk.blur) + rng("radius", "Burchak px", 0, 28, Math.max(0, tk.radius)) + "</div>" +
       '<div class="row">' + [["flat", "▭ Tekis"], ["soft", "☁️ Yumshoq soya"], ["skeuo", "🪵 Bo'rtma"]].map((x) => '<button class="paybtn' + (tk.style === x[0] ? " on" : "") + '" data-st="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>" +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px">' +
+        sel("font", "🔤 Shrift", [["", "Inter (odatiy)"], ["jakarta", "Plus Jakarta"], ["manrope", "Manrope"], ["fraunces", "Fraunces (kitobiy)"], ["grotesk", "Space Grotesk"], ["nunito", "Nunito (yumaloq)"]]) +
+        sel("curve", "📈 Grafik chizig'i", [["smooth", "To'lqinli"], ["line", "To'g'ri"], ["step", "Zinapoya"]]) +
+        sel("cards", "🗂 Kartalar", [["", "Avtomatik"], ["border", "Chiziqli"], ["tile", "Soyali plitka"], ["glass", "Shisha"], ["emboss", "Bo'rtma"]]) +
+        sel("panel", "📚 Yon panel", [["", "Avtomatik"], ["solid", "Oddiy"], ["float", "Suzuvchi"], ["dark", "To'q"]]) +
+        sel("hero", "🖼 Bosh banner", [["", "Avtomatik"], ["soft", "Yumshoq"], ["mesh", "Rangli dog'lar"], ["plain", "Toza"], ["bold", "Yorqin"]]) +
+        '<label class="row small" style="align-self:end"><input type="checkbox" id="mzglow"' + (t && t.t && t.t.glow ? " checked" : "") + "> ✨ Grafik nuri</label></div>" +
       '<label class="row small"><input type="checkbox" id="mza"' + (!t || t.active !== false ? " checked" : "") + "> Faol — hamma tanlay oladi</label>" +
       '<p class="tiny muted" style="margin:0">O\'zgarishlar shu sahifada darhol ko\'rinadi (sinab ko\'ring). «Saqlash» bosilgach hamma uchun ochiladi. Shisha uchun: karta zichligini 10–60% va xiralikni 12–20 px qiling.</p>',
       '<button class="btn" id="mzs">💾 Saqlash</button>' + (t ? '<button class="btn ghost" id="mzdel">🗑 O\'chirish</button>' : "") + '<button class="btn ghost" data-x>Bekor</button>', true);
@@ -1053,6 +1198,8 @@ const CONFIG = {
       $$("[data-k]", m.el).forEach((i) => { o[i.dataset.k] = i.value.toLowerCase(); });
       if (!$("#mzg", m.el).checked) { delete o.bg2; delete o.bg3; }
       $$("[data-r]", m.el).forEach((i) => { o[i.dataset.r] = i.dataset.r === "cardA" ? Number(i.value) / 100 : Number(i.value); });
+      $$("[data-sel]", m.el).forEach((i) => { if (i.value) o[i.dataset.sel] = i.value; });
+      if ($("#mzglow", m.el).checked) o.glow = true;
       return o; };
     const live = () => applyTheme({ id: "preview", t: tokens() });
     m.el.addEventListener("input", (e) => { if (e.target.dataset.r) $('[data-v="' + e.target.dataset.r + '"]', m.el).textContent = e.target.value; live(); });
@@ -1188,7 +1335,7 @@ const CONFIG = {
   const OYLAR = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
   const monthName = (ym) => { const [y, m] = String(ym).split("-"); return OYLAR[+m - 1] + " " + y; };
   const PAYN = { naqd: "💵 Naqd", karta: "💳 PK (karta)", schot: "🏦 O'tkazma", onlayn: "📱 Onlayn (Telegram)" };
-  const PAYC = { naqd: "#1E8E4E", karta: "#2F4FD8", schot: "#B7791F", onlayn: "#8E44AD" };
+  const PAYC = { naqd: "var(--ch2)", karta: "var(--ch1)", schot: "var(--ch3)", onlayn: "var(--ch5)" };   // 🎛 v31: mavzu palitrasidan
   const PAYM = (p) => String(p || "bron").replace("balans+", "balans + ").replace("naqd", "naqd").replace("karta", "PK (karta)").replace("schot", "o'tkazma");
   let homeMonth = null, homeTab = (() => { try { return localStorage.getItem("rb_home_tab") || "umumiy"; } catch (e) { return "umumiy"; } })();
   // HEMIS kartasi: katta raqam, sarlavha, qo'shimcha qatorlar, pastda izoh
@@ -1201,7 +1348,16 @@ const CONFIG = {
   // =====================================================================================================
   // 📊 v31: GRAFIKLAR — SVG, tashqi kutubxonasiz; ranglar mavzudan (CSS o'zgaruvchilari). Sichqoncha bilan aniq raqam
   // =====================================================================================================
-  const CHC = ["var(--blue)", "var(--ok)", "var(--acc)", "var(--red)", "#8E44AD", "#3FA7A0", "#E8833A", "#9AA2BC", "#D9577F", "#5B7C99"];
+  const CHC = ["var(--ch1)", "var(--ch2)", "var(--ch3)", "var(--ch4)", "var(--ch5)", "var(--ch6)", "#E8833A", "#9AA2BC", "#D9577F", "#5B7C99"];
+  // 🎛 v31: grafik uslubi mavzudan (chiziq shakli, yorug'lik, qalinlik, nuqta, setka, halqa) — klassikda avvalgidek
+  const CHD = () => (window.RB_MAVZU && RB_MAVZU.design(THEME.palette)) || { curve: "smooth", glow: false, width: 2.6, fill: 0.3, dot: "ring", grid: "dash", donut: 18, round: false };
+  function linePath(pts, curve) {
+    if (curve === "smooth") return smoothPath(pts);
+    if (!pts.length) return "";
+    let d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+    for (let i = 1; i < pts.length; i++) d += curve === "step" ? " H" + ((pts[i - 1][0] + pts[i][0]) / 2).toFixed(1) + " V" + pts[i][1].toFixed(1) + " H" + pts[i][0].toFixed(1) : " L" + pts[i][0].toFixed(1) + "," + pts[i][1].toFixed(1);
+    return d;
+  }
   const OYQ = ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"];
   const shortN = (v) => { v = Number(v) || 0; const a = Math.abs(v); return a >= 1e9 ? (v / 1e9).toFixed(1).replace(".0", "") + " mlrd" : a >= 1e6 ? (v / 1e6).toFixed(1).replace(".0", "") + " mln"
     : a >= 1e4 ? Math.round(v / 1e3) + " ming" : String(Math.round(v)); };
@@ -1219,35 +1375,38 @@ const CONFIG = {
     o = o || {}; const W = Math.round(o.w || CHW || 640), H = o.h || 220, pl = 52, pr = 14, pt = 14, pb = 28, n = labels.length;   // eni — haqiqiy piksel (yozuvlar kattalashmaydi)
     const max = niceMax(Math.max(1, ...series.flatMap((x) => x.values.map((v) => Number(v) || 0))));
     const X = (i) => pl + (n < 2 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1)), Y = (v) => pt + (1 - (Number(v) || 0) / max) * (H - pt - pb);
-    let g = "", defs = "";
-    for (let k = 0; k <= 4; k++) { const v = max * k / 4, yy = Y(v).toFixed(1); g += '<line class="cg" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '"/><text class="cy" x="' + (pl - 8) + '" y="' + (+yy + 4) + '">' + shortN(v) + "</text>"; }
+    let g = "", defs = ""; const D = CHD();
+    for (let k = 0; k <= 4; k++) { const v = max * k / 4, yy = Y(v).toFixed(1);
+      g += (D.grid === "none" && k ? "" : '<line class="cg" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '"' + (D.grid === "line" || !k ? ' style="stroke-dasharray:none"' : "") + "/>") +
+        '<text class="cy" x="' + (pl - 8) + '" y="' + (+yy + 4) + '">' + shortN(v) + "</text>"; }
     labels.forEach((l, i) => { if (n <= 14 || i % Math.ceil(n / 12) === 0) g += '<text class="cx" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '">' + esc(l) + "</text>"; });
     series.forEach((sr, si) => {
-      const id = "chg" + (++chUid), pts = sr.values.map((v, i) => [X(i), Y(v)]), d = smoothPath(pts);
-      defs += '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:' + sr.color + ';stop-opacity:.30"/><stop offset="1" style="stop-color:' + sr.color + ';stop-opacity:0"/></linearGradient>';
+      const id = "chg" + (++chUid), pts = sr.values.map((v, i) => [X(i), Y(v)]), d = linePath(pts, D.curve);
+      defs += '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:' + sr.color + ";stop-opacity:" + D.fill + '"/><stop offset="1" style="stop-color:' + sr.color + ';stop-opacity:0"/></linearGradient>';
       if (!o.noFill && pts.length) g += '<path d="' + d + " L" + pts[pts.length - 1][0].toFixed(1) + "," + Y(0).toFixed(1) + " L" + pts[0][0].toFixed(1) + "," + Y(0).toFixed(1) + ' Z" style="fill:url(#' + id + ')"/>';
-      g += '<path class="cl" d="' + d + '" style="fill:none;stroke:' + sr.color + ';stroke-width:2.6;stroke-linecap:round"/>';
+      g += '<path class="cl" d="' + d + '" style="fill:none;stroke:' + sr.color + ";stroke-width:" + D.width + ";stroke-linecap:round;stroke-linejoin:round" + (D.glow ? ";filter:drop-shadow(0 0 5px " + sr.color + ")" : "") + '"/>';
     });
     // har bir nuqta ustida ko'rinmas ustun: sichqoncha → barcha qatorlar qiymati
     labels.forEach((l, i) => {
       const tipTxt = (o.full ? o.full[i] : l) + "\n" + series.map((sr) => sr.label + ": " + (sr.money ? som(sr.values[i]) : nf(sr.values[i]))).join("\n");
       const w = n < 2 ? W - pl - pr : (W - pl - pr) / (n - 1);
       g += '<g class="hv" data-tip="' + esc(tipTxt) + '"><rect class="hit" x="' + (X(i) - w / 2).toFixed(1) + '" y="' + pt + '" width="' + w.toFixed(1) + '" height="' + (H - pt - pb) + '"/><line class="vline" x1="' + X(i).toFixed(1) + '" x2="' + X(i).toFixed(1) + '" y1="' + pt + '" y2="' + (H - pb) + '"/>' +
-        series.map((sr) => '<circle class="cp" cx="' + X(i).toFixed(1) + '" cy="' + Y(sr.values[i]).toFixed(1) + '" r="3.6" style="fill:var(--card);stroke:' + sr.color + ';stroke-width:2"/>').join("") + "</g>";
+        series.map((sr) => '<circle class="cp" cx="' + X(i).toFixed(1) + '" cy="' + Y(sr.values[i]).toFixed(1) + '" r="3.6" style="fill:' + (D.dot === "solid" ? sr.color : "var(--card)") + ";stroke:" + sr.color + ';stroke-width:2"/>').join("") + "</g>";
     });
-    return '<svg class="ch" viewBox="0 0 ' + W + " " + H + '"><defs>' + defs + "</defs>" + g + "</svg>";
+    const aria = series.map((sr) => sr.label + ": " + labels[0] + " — " + (sr.money ? som(sr.values[0]) : nf(sr.values[0])) + ", " + labels[n - 1] + " — " + (sr.money ? som(sr.values[n - 1]) : nf(sr.values[n - 1]))).join("; ");
+    return '<svg class="ch' + (D.dot === "none" ? " nodot" : "") + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(aria) + '"><defs>' + defs + "</defs>" + g + "</svg>";   // 🍎 ekran o'quvchi uchun xulosa
   }
   // halqa diagramma. parts: [{ label, value, color }], o: { money, center, sub }
   function donutChart(parts, o) {
     o = o || {}; parts = parts.filter((p) => Number(p.value) > 0);
-    const tot = parts.reduce((a, p) => a + Number(p.value), 0), R = 52, C = 2 * Math.PI * R;
+    const D = CHD(), SW = D.donut, tot = parts.reduce((a, p) => a + Number(p.value), 0), R = 52, C = 2 * Math.PI * R, GAP = parts.length > 1 ? (D.round ? SW * 0.9 : 2) : 0;
     if (!tot) return '<div class="empty" style="padding:18px">Ma\'lumot yo\'q</div>';
     let off = 0;
-    const segs = parts.map((p, i) => { const f = Number(p.value) / tot, len = Math.max(0, f * C - (parts.length > 1 ? 2 : 0));
-      const sg = '<circle class="sg" cx="75" cy="75" r="' + R + '" fill="none" style="stroke:' + (p.color || CHC[i % CHC.length]) + '" stroke-width="18" stroke-dasharray="' + len.toFixed(2) + " " + C.toFixed(2) +
+    const segs = parts.map((p, i) => { const f = Number(p.value) / tot, len = Math.max(0.01, f * C - GAP);
+      const sg = '<circle class="sg" cx="75" cy="75" r="' + R + '" fill="none" style="stroke:' + (p.color || CHC[i % CHC.length]) + '" stroke-width="' + SW + '"' + (D.round ? ' stroke-linecap="round"' : "") + ' stroke-dasharray="' + len.toFixed(2) + " " + C.toFixed(2) +
         '" stroke-dashoffset="' + (-off * C).toFixed(2) + '" transform="rotate(-90 75 75)" data-tip="' + esc(p.label + ": " + (o.money ? som(p.value) : nf(p.value)) + " (" + Math.round(f * 100) + "%)") + '"/>';
       off += f; return sg; }).join("");
-    return '<div class="dnut"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="' + R + '" fill="none" style="stroke:var(--hover)" stroke-width="18"/>' + segs +
+    return '<div class="dnut"><svg viewBox="0 0 150 150" role="img" aria-label="' + esc(parts.map((p) => p.label + " " + Math.round(Number(p.value) / tot * 100) + "%").join(", ")) + '"><circle cx="75" cy="75" r="' + R + '" fill="none" style="stroke:var(--hover)" stroke-width="' + SW + '"/>' + segs +
       '<text class="c1" x="75" y="76">' + esc(o.center != null ? o.center : (o.money ? shortN(tot) : nf(tot))) + '</text><text class="c2" x="75" y="92">' + esc(o.sub || "jami") + "</text></svg>" +
       '<div class="dnl">' + parts.map((p, i) => '<div><i style="background:' + (p.color || CHC[i % CHC.length]) + '"></i><span>' + esc(p.label) + "</span><b>" + (o.money ? shortN(p.value) : nf(p.value)) + "</b><small>" +
         Math.round(Number(p.value) / tot * 100) + "%</small></div>").join("") + "</div></div>";
@@ -1281,7 +1440,7 @@ const CONFIG = {
   // kartadagi kichik grafik
   function sparkline(vals, color) {
     vals = (vals || []).map((v) => Number(v) || 0); if (vals.length < 2) return "";
-    const W = 200, H = 34, mx = Math.max(1, ...vals), pts = vals.map((v, i) => [i * W / (vals.length - 1), H - 3 - v / mx * (H - 8)]), d = smoothPath(pts), id = "chs" + (++chUid);
+    const W = 200, H = 34, mx = Math.max(1, ...vals), pts = vals.map((v, i) => [i * W / (vals.length - 1), H - 3 - v / mx * (H - 8)]), d = linePath(pts, CHD().curve), id = "chs" + (++chUid);
     return '<svg class="hsp" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:' + color + ';stop-opacity:.25"/><stop offset="1" style="stop-color:' + color + ';stop-opacity:0"/></linearGradient></defs>' +
       '<path d="' + d + " L" + W + "," + H + " L0," + H + ' Z" style="fill:url(#' + id + ')"/><path d="' + d + '" style="fill:none;stroke:' + color + ';stroke-width:2" vector-effect="non-scaling-stroke"/></svg>';
   }
@@ -1323,7 +1482,7 @@ const CONFIG = {
     genres: (r) => { const keys = [{ label: "Ijara", color: "var(--blue)" }, { label: "Sotuv", color: "var(--ok)" }];
       return legend(keys) + hBars((r.genres || []).map((g) => ({ label: g.name, vals: [g.rent, g.sold] })), keys); },
     heat: (r) => heatMap(r.heat) + '<p class="tiny muted" style="margin:8px 0 0">Oxirgi 90 kun: kitob berish va sotuvlar. To\'qroq — gavjumroq.</p>',
-    funnel: (r) => { const f = r.funnel || {}; return funnel([{ label: "Bron qilindi", n: f.bron, color: "var(--blue)" }, { label: "Kitob berildi", n: f.given, color: "#5B7C99" },
+    funnel: (r) => { const f = r.funnel || {}; return funnel([{ label: "Bron qilindi", n: f.bron, color: "var(--blue)" }, { label: "Kitob berildi", n: f.given, color: "#4F6E8A" },
       { label: "Qaytarildi", n: f.returned, color: "var(--acc)" }, { label: "O'z vaqtida", n: f.on_time, color: "var(--ok)" }]) +
       (Number(f.cancelled) ? '<p class="tiny muted" style="margin:8px 0 0">Bekor qilingan bronlar: <b>' + f.cancelled + "</b></p>" : ""); },
   };

@@ -56,6 +56,8 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* 🍎 v31: «Yuqori kontrast» yoqilsa (Klassik mavzularda; boshqa mavzular buni mavzular.js da o'zi qiladi) */
+@media (prefers-contrast: more) { :root { --muted: #4F473D; --line: #CDBFAC; } :root[data-theme="dark"] { --muted: #CFC6B8; --line: #4A443D; } }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font: 500 15px/1.45 var(--sans); }
 body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); min-height: 100vh; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -79,7 +81,7 @@ a { color: var(--accent-text); text-decoration: none; }
 .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
 .chips::-webkit-scrollbar { display: none; }
-.tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; padding: 4px 8px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); }
+.tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .05em; padding: 4px 8px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); }
 .tag.w { background: var(--ink); color: var(--bg); } .tag.d { background: var(--bg); color: var(--ink); border: 1px solid var(--line2); }
 .search { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
 .search input { flex: 1; background: transparent; border: 0; outline: 0; font-size: 15px; min-width: 0; }
